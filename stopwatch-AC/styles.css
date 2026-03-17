@@ -1,0 +1,257 @@
+/* ==========================================================
+   STOPWATCH — Dark Monochrome + Accent Theme
+   ========================================================== */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --bg-primary:    #0a0a0f;
+  --bg-card:       #12121a;
+  --bg-card-glow:  rgba(99, 102, 241, 0.04);
+  --text-primary:  #e8e8f0;
+  --text-muted:    #6b6b80;
+  --accent:        #818cf8;
+  --accent-dim:    rgba(129, 140, 248, 0.15);
+  --accent-glow:   rgba(129, 140, 248, 0.35);
+  --danger:        #f87171;
+  --success:       #34d399;
+  --warning:       #fbbf24;
+  --radius:        14px;
+  --font-display:  'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --font-body:     'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+
+  /* Subtle radial backdrop */
+  background-image:
+    radial-gradient(ellipse 60% 50% at 50% 30%, rgba(129, 140, 248, 0.06), transparent);
+}
+
+/* ---------- Heading ---------- */
+h1 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Card ---------- */
+.stopwatch-card {
+  position: relative;
+  width: min(420px, 100%);
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius);
+  padding: 3rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2rem;
+
+  /* Soft outer glow */
+  box-shadow:
+    0 0 60px rgba(129, 140, 248, 0.05),
+    0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- SVG Progress Ring (decorative) ---------- */
+.ring-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -62%);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.03);
+  stroke-width: 2;
+}
+
+.ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 565.48;   /* 2 * π * 90 */
+  stroke-dashoffset: 565.48;  /* fully hidden initially */
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* ---------- Time Display ---------- */
+.time-display {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  user-select: none;
+}
+
+.time-segment {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 10vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  min-width: 2ch;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.time-ms {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: var(--accent);
+  min-width: 2ch;
+}
+
+.time-colon,
+.time-dot {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  font-weight: 300;
+  color: var(--text-muted);
+  margin: 0 2px;
+}
+
+/* Blink colon while running */
+.running .time-colon {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Base button */
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.8rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Start */
+.btn-start {
+  background: var(--accent);
+  color: #0a0a0f;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+.btn-start:hover {
+  background: #a5b4fc;
+  box-shadow: 0 6px 28px var(--accent-glow);
+}
+
+/* Pause */
+.btn-pause {
+  background: var(--warning);
+  color: #1a1a1a;
+  box-shadow: 0 4px 18px rgba(251, 191, 36, 0.25);
+}
+.btn-pause:hover {
+  background: #fcd34d;
+}
+
+/* Resume */
+.btn-resume {
+  background: var(--success);
+  color: #0a0a0f;
+  box-shadow: 0 4px 18px rgba(52, 211, 153, 0.25);
+}
+.btn-resume:hover {
+  background: #6ee7b7;
+}
+
+/* Reset */
+.btn-reset {
+  background: transparent;
+  color: var(--danger);
+  border: 1.5px solid rgba(248, 113, 113, 0.35);
+}
+.btn-reset:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: var(--danger);
+}
+
+/* ---------- Visibility Helper ---------- */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Responsive Tweaks ---------- */
+@media (max-width: 480px) {
+  .stopwatch-card {
+    padding: 2.4rem 1.4rem 2rem;
+    gap: 1.8rem;
+  }
+
+  .ring-container {
+    width: 190px;
+    height: 190px;
+  }
+
+  .btn {
+    padding: 0.65rem 1.4rem;
+    font-size: 0.84rem;
+  }
+}

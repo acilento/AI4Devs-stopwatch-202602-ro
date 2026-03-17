@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timer and Countdown</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Timer and Countdown</h1>
+
+  <!-- Main stopwatch container -->
+  <div class="stopwatch-card">
+
+    <!-- Time display -->
+    <div class="time-display" id="timeDisplay">
+      <span class="time-segment" id="hours">00</span>
+      <span class="time-colon">:</span>
+      <span class="time-segment" id="minutes">00</span>
+      <span class="time-colon">:</span>
+      <span class="time-segment" id="seconds">00</span>
+      <span class="time-dot">.</span>
+      <span class="time-segment time-ms" id="milliseconds">00</span>
+    </div>
+
+    <!-- Progress ring decoration -->
+    <div class="ring-container">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="ring-bg" cx="100" cy="100" r="90" />
+        <circle class="ring-fg" cx="100" cy="100" r="90" id="progressRing" />
+      </svg>
+    </div>
+
+    <!-- Control buttons -->
+    <div class="controls">
+      <button class="btn btn-start" id="startBtn">Start</button>
+      <button class="btn btn-pause hidden" id="pauseBtn">Pause</button>
+      <button class="btn btn-resume hidden" id="resumeBtn">Resume</button>
+      <button class="btn btn-reset hidden" id="resetBtn">Reset</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
